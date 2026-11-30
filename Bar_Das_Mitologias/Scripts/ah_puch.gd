@@ -190,6 +190,10 @@ func _ready() -> void:
 # --- Entrada ---
 
 func _input(event: InputEvent) -> void:
+	# Atalho de dev (só em build de debug, silencioso): P avança uma condição de vitória
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_P:
+		_avancar_condicao_dev()
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo and event.keycode == tecla_interagir):
 		return
 	if _conversando:
@@ -198,6 +202,28 @@ func _input(event: InputEvent) -> void:
 	elif _jogador_na_area and not _lista_atual().is_empty():
 		get_viewport().set_input_as_handled()
 		_iniciar()
+
+## DEV: pula para a próxima condição de vitória (ANTES -> venceu o tutorial -> venceu o jogo).
+## Ao falar com ele, a conversa de vitória toca e a porta correspondente destranca como de costume.
+func _avancar_condicao_dev() -> void:
+	# Só fora dos menus (inicial, loading, créditos e pausa)
+	var arvore := get_tree()
+	if arvore.paused \
+			or arvore.get_first_node_in_group("menu_inicial") != null \
+			or arvore.get_first_node_in_group("loading_inicio") != null \
+			or arvore.get_first_node_in_group("creditos_rolando") != null:
+		return
+	if _ultimo_resultado == Sequencia.JOGO_VITORIA:
+		return   # já está na última condição
+	Som.sfx("vitoria_ronda")
+	match _ultimo_resultado:
+		Sequencia.ANTES, Sequencia.TUT_DERROTA:
+			if not conversou_antes:
+				conversou_antes = true
+				conversa_inicial_concluida.emit()
+			_ultimo_resultado = Sequencia.TUT_VITORIA
+		Sequencia.TUT_VITORIA, Sequencia.JOGO_DERROTA:
+			_ultimo_resultado = Sequencia.JOGO_VITORIA
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:

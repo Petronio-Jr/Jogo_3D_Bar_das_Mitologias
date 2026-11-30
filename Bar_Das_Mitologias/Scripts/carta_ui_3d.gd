@@ -55,6 +55,12 @@ var sel_t: float = 0.0:
 		sel_t = valor
 		_aplicar_hover()
 
+# Balanço vertical (m) que chama atenção na vez do jogador; quem controla é a mão (renderizar_mao_3d)
+var bob: float = 0.0:
+	set(valor):
+		bob = valor
+		_aplicar_hover()
+
 # 0.0 = repouso, 1.0 = totalmente em hover (animado pelo tween)
 var hover_t: float = 0.0:
 	set(valor):
@@ -90,7 +96,7 @@ func _guardar_posicoes_visuais() -> void:
 func _aplicar_hover() -> void:
 	for n in _bases_visuais.keys():
 		if n and is_instance_valid(n):
-			n.position = _bases_visuais[n] + deslocamento_hover * hover_t + deslocamento_selecao * sel_t
+			n.position = _bases_visuais[n] + deslocamento_hover * hover_t + deslocamento_selecao * sel_t + Vector3.UP * bob
 
 # Carta marcada para o combo (botão direito): fica levantada até ser jogada
 func definir_selecionada(ativa: bool) -> void:

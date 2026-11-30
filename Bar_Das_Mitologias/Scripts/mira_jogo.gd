@@ -137,6 +137,10 @@ func atualizar_foco() -> void:
 	var novo_objeto: Node = alvo["no"] if alvo["tipo"] == Alvo.OBJETO else null
 	var novo_foco_poder: bool = alvo["tipo"] == Alvo.PODER
 
+	var mao_atencao = ctrl.container_mao_3d
+	if mao_atencao and mao_atencao.has_method("definir_atencao"):
+		mao_atencao.definir_atencao(ctrl.vez_do_jogador())
+
 	if novo_foco_carta != carta_em_foco:
 		carta_em_foco = novo_foco_carta
 		if carta_em_foco != -1:

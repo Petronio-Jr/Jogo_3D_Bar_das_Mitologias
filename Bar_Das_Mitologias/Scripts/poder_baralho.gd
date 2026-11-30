@@ -132,8 +132,8 @@ func texto_status() -> String:
 	if revelando:
 		return "Habilidade ativa!"
 	if recarga_restante <= 0:
-		return "     Habilidade Carregada"
-	return "Habilidade disponível em %d turno(s)" % recarga_restante
+		return " Habilidade Carregada"
+	return " Habilidade disponível em %d turno(s)" % recarga_restante
 
 # --- Interação pela mira ---
 

@@ -51,8 +51,8 @@ func processar_compra_cartas(jogador: Jogador) -> bool:
 		if c != null:
 			jogador.adicionar_carta(c)
 
-	if not jogador.eh_o_player and jogador.nome == "Anubis":
-		AnimUtil.tocar_e_voltar_idle(ctrl.anim_anubis, "RECLAMAR")
+	if not jogador.eh_o_player:
+		ctrl.cerebro_ia.animar(jogador.nome, "RECLAMAR")
 
 	compras_acumuladas = 0
 	Som.sfx("carta_comprar", 0.0, 0.06)

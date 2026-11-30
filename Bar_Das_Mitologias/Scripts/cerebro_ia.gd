@@ -10,10 +10,36 @@ var animadores: Dictionary = {}
 func _init(controlador: ControladorJogo) -> void:
 	ctrl = controlador
 	animadores = {
-		"Anubis": ctrl.anim_anubis,
-		"Hefesto": null,
-		"Odin": null,
+		"Anubis": ctrl.anim_anubis if ctrl.anim_anubis != null else _achar_animador_deus("Anubis"),
+		"Hefesto": _achar_animador_deus("Hefesto"),
+		"Odin": _achar_animador_deus("Odin"),
 	}
+	iniciar_idles()
+
+## Procura o AnimationPlayer dentro do nó do deus na mesa principal ("Cenário/deuses/<nome>").
+func _achar_animador_deus(nome: String) -> AnimationPlayer:
+	var no: Node = ctrl.get_node_or_null("Cenário/deuses/" + nome.to_lower())
+	if no == null:
+		return null   # (ex.: mesa do tutorial, que monta os animadores por conta própria)
+	var player: AnimationPlayer = AnimUtil.achar_animador(no)
+	if player == null:
+		push_warning("[Animação] Nenhum AnimationPlayer com idle/jogar/comprar/reclamar dentro de 'Cenário/deuses/%s'." % nome.to_lower())
+	return player
+
+## Coloca todos os deuses no idle em loop (chamar de novo se os animadores forem trocados).
+func iniciar_idles() -> void:
+	for nome in animadores:
+		AnimUtil.tocar_idle(animadores[nome])
+
+## Toca "JOGAR_CARTA", "COMPRAR_CARTA" ou "RECLAMAR" no deus e volta ao idle (sem travar o fluxo).
+func animar(nome_deus: String, anim: String) -> void:
+	var a: AnimationPlayer = animadores.get(nome_deus)
+	if a != null:
+		AnimUtil.tocar_e_voltar_idle(a, anim)
+
+## Quanto esperar (s) depois do início da animação para a carta sair da mão deste deus.
+func _atraso_voo(nome_deus: String) -> float:
+	return maxf(float(ctrl.atraso_voo_por_deus.get(nome_deus, ctrl.atraso_voo_carta)), 0.0)
 
 func processar_turno(ia: Jogador) -> void:
 	if ia.nome == "Anubis" and ctrl.habilidade.deve_ativar():
@@ -43,8 +69,7 @@ func processar_turno(ia: Jogador) -> void:
 				break
 
 		if index_pra_jogar == -1:
-			if ia.nome == "Anubis":
-				AnimUtil.tocar_e_voltar_idle(ctrl.anim_anubis, "RECLAMAR")
+			animar(ia.nome, "RECLAMAR")
 			ctrl.regras.processar_compra_cartas(ia)
 			return
 	else:
@@ -93,8 +118,7 @@ func processar_turno(ia: Jogador) -> void:
 			Som.sfx("carta_comprar", -3.0, 0.06)
 			ia.adicionar_carta(comprada)
 			ctrl.visual.atualizar_mao_ia(ia)
-			if ia.nome == "Anubis":
-				AnimUtil.tocar_e_voltar_idle(ctrl.anim_anubis, "COMPRAR_CARTA")
+			animar(ia.nome, "COMPRAR_CARTA")
 
 # --- Combo da IA ---
 
@@ -116,7 +140,7 @@ func _jogar_combo(ia: Jogador, indices: Array[int]) -> void:
 	var voo: Dictionary = {"espera": null, "voo": null, "mao_atualizada": false, "lancado_tudo": false}
 	var tw: Tween = ctrl.create_tween()
 	voo["espera"] = tw
-	tw.tween_interval(maxf(ctrl.atraso_voo_carta, 0.0))
+	tw.tween_interval(_atraso_voo(ia.nome))
 	tw.tween_callback(func(): _soltar_combo(voo, ia, indices, cartas))
 
 	await AnimUtil.tocar_e_voltar_idle(animadores.get(ia.nome), "JOGAR_CARTA")
@@ -154,7 +178,7 @@ func _iniciar_voo_carta(ia: Jogador, indice: int, carta: Carta) -> Dictionary:
 	var voo: Dictionary = {"espera": null, "voo": null, "mao_atualizada": false}
 	var tw: Tween = ctrl.create_tween()
 	voo["espera"] = tw
-	tw.tween_interval(maxf(ctrl.atraso_voo_carta, 0.0))
+	tw.tween_interval(_atraso_voo(ia.nome))
 	tw.tween_callback(func(): _soltar_carta(voo, ia, indice, carta))
 	return voo
 

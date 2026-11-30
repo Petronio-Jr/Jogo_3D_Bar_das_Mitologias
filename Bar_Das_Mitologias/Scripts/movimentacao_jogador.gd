@@ -2,12 +2,14 @@ extends CharacterBody3D
 
 @export var velocidade: float = 7.0
 @export var gravidade: float = 9.8
+@export var multiplicador_corrida: float = 1.7   # velocidade ao segurar SHIFT (1.7 = 70% mais rápido)
 
 @export var intervalo_passos: float = 0.45   # segundos entre um passo e outro
 
 @onready var camera: Camera3D = $CameraJogador
 
 var _tempo_passo: float = 0.0
+var _correndo: bool = false
 
 func _ready() -> void:
 	# Garante que o rato começa capturado ao iniciar o jogo
@@ -43,9 +45,12 @@ func _physics_process(delta: float) -> void:
 	# Calcula a direção final do movimento com base na visão da câmara
 	var direcao := (forward * input_dir.y + right * input_dir.x).normalized()
 	
+	_correndo = Input.is_key_pressed(KEY_SHIFT) and direcao != Vector3.ZERO
+	var vel: float = velocidade * (multiplicador_corrida if _correndo else 1.0)
+
 	if direcao:
-		velocity.x = direcao.x * velocidade
-		velocity.z = direcao.z * velocidade
+		velocity.x = direcao.x * vel
+		velocity.z = direcao.z * vel
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidade)
 		velocity.z = move_toward(velocity.z, 0, velocidade)
@@ -60,5 +65,5 @@ func _passos(delta: float) -> void:
 		return
 	_tempo_passo -= delta
 	if _tempo_passo <= 0.0:
-		_tempo_passo = intervalo_passos
+		_tempo_passo = intervalo_passos / (multiplicador_corrida if _correndo else 1.0)   # passos mais rápidos correndo
 		Som.sfx("passo", -6.0, 0.15)

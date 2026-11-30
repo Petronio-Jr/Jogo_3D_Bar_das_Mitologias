@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://br0wdg5tfn6e1"]
 
 [ext_resource type="PackedScene" uid="uid://coiryjs70rvdv" path="res://Itens_Cenário/junkbox.glb" id="1_wf80l"]
-[ext_resource type="Script" uid="uid://06iey5n2f6yx" path="res://junkbox_interativa.gd" id="2_y2me2"]
+[ext_resource type="Script" uid="uid://06iey5n2f6yx" path="res://Scripts/junkbox_interativa.gd" id="2_y2me2"]
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_y2me2"]
 albedo_color = Color(0.55078125, 0.55078125, 0.55078125, 1)

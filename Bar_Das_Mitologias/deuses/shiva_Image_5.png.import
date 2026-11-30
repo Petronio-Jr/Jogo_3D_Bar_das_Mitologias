@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ylsfsuyfjo84"
-path.s3tc="res://.godot/imported/quadro_3_c3.jpg-bc54109cf1c277f2aef59b2e08c180a2.s3tc.ctex"
+uid="uid://cno2vpk7kmu14"
+path.s3tc="res://.godot/imported/shiva_Image_5.png-41bfc89b64e7f5b0b4e5de4bd192d3d6.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "e286a46d734d0bb30c9c71822b37126b"
+"md5": "d8cd1192027a864614273b97d6597f65"
 }
 
 [deps]
 
-source_file="res://Itens_Cenário/imagens/quadro_3_c3.jpg"
-dest_files=["res://.godot/imported/quadro_3_c3.jpg-bc54109cf1c277f2aef59b2e08c180a2.s3tc.ctex"]
+source_file="res://deuses/shiva_Image_5.png"
+dest_files=["res://.godot/imported/shiva_Image_5.png-41bfc89b64e7f5b0b4e5de4bd192d3d6.s3tc.ctex"]
 
 [params]
 

@@ -44,6 +44,7 @@ var ultimo_vencedor_nome: String = ""
 
 @export_group("Cartas")
 @export var atraso_voo_carta: float = 0.5     # segundos após o início da animação do deus
+@export var atraso_voo_por_deus: Dictionary = {}   # exceções por deus, ex.: {"Hefesto": 0.8, "Odin": 0.4} (o resto usa o valor acima)
 @export var duracao_voo_carta: float = 0.6
 @export var altura_saida_carta: float = 0.15  # quanto a carta sobe antes de ir ao centro
 
@@ -108,6 +109,7 @@ var testar_poder_odin: bool = false                # true = Odin checa em TODA v
 @export var rodadas_para_poder_hefesto: int = 5     # a cada N rodadas ele tenta forjar
 @export_range(0.0, 1.0, 0.05) var chance_poder_hefesto: float = 0.6 # chance de dar certo a cada tentativa (se falhar, tenta de novo daqui a N rodadas)
 @export var duracao_forja: float = 0.9              # volta que a carta dá ao virar preta (s)
+@export var forja_acompanha_animacao: bool = true  # a carta gira durante TODA a animação do Hefesto (false = usa só duracao_forja)
 @export var altura_forja: float = 0.12              # quanto a carta levanta durante o giro (m)
 
 # --- Animação de sentar na mesa ---

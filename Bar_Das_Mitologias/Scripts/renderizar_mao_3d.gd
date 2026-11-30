@@ -23,6 +23,15 @@ const CARTA_UI_3D_SCENE = preload("res://Interagiveis/carta_ui_3d.tscn")
 }
 @export var cor_verso_padrao: Color = Color(0.07, 0.07, 0.07)
  
+# --- Chamar atenção: na vez do jogador as cartas sobem e descem de leve; ao mirar uma carta, param ---
+@export var balanco_amplitude: float = 0.015   # quanto sobem/descem (m)
+@export var balanco_velocidade: float = 3.0    # velocidade do vai-e-vem
+@export var balanco_defasagem: float = 0.5     # atraso entre uma carta e a vizinha (0 = todas juntas)
+var _atencao: bool = false      # é a vez do jogador?
+var _foco_carta: int = -1       # carta sob a mira (-1 = nenhuma)
+var _peso_balanco: float = 0.0  # 0..1, suaviza o começo e o fim do balanço
+var _tempo_balanco: float = 0.0
+
 var cartas_visuais: Array = []
 var _fim_animacao_ms: int = 0   # até quando a animação de surgimento ainda está rolando
 
@@ -133,7 +142,31 @@ func testar_raio(origem: Vector3, direcao: Vector3) -> Dictionary:
 			melhor = {"indice": i, "dist": d}
 	return melhor
  
+func _ready() -> void:
+	set_process(false)   # só roda enquanto o balanço de chamar atenção está ativo
+
+## Liga/desliga o balanço de chamar atenção (o controlador chama isso: ligado só na vez do jogador).
+func definir_atencao(ativo: bool) -> void:
+	if ativo == _atencao:
+		return
+	_atencao = ativo
+	set_process(true)
+
+func _process(delta: float) -> void:
+	var alvo: float = 1.0 if (_atencao and _foco_carta == -1) else 0.0
+	_peso_balanco = move_toward(_peso_balanco, alvo, delta * 6.0)
+	_tempo_balanco += delta
+	for i in range(cartas_visuais.size()):
+		var c = cartas_visuais[i]
+		if is_instance_valid(c):
+			c.set("bob", sin(_tempo_balanco * balanco_velocidade + i * balanco_defasagem) * balanco_amplitude * _peso_balanco)
+	if alvo == 0.0 and _peso_balanco == 0.0:
+		set_process(false)   # parou de vez: não gasta processamento
+
 func definir_foco(indice: int) -> void:
+	_foco_carta = indice
+	if _atencao:
+		set_process(true)
 	for i in range(cartas_visuais.size()):
 		var carta_visual = cartas_visuais[i]
 		if is_instance_valid(carta_visual) and carta_visual.has_method("definir_hover"):

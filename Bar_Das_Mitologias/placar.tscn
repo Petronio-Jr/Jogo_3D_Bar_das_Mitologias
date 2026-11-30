@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8u6lg0wgjns0"]
+
+[ext_resource type="Script" uid="uid://dcgc330vf71fp" path="res://placar_jogo.gd" id="1_0xxkj"]
+[ext_resource type="FontFile" uid="uid://c48c56nnc1wae" path="res://fontes/EricaOne-Regular.ttf" id="2_kbd0d"]
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_0xxkj")
+nome_do_jogador = "Desafiante"
+espaco_x = 2.0
+espaco_y = 1.0
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0.10000038)
+text = "aaaaaaaaaaaaaaaaaaaaaaaaa"
+font = ExtResource("2_kbd0d")

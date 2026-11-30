@@ -8,6 +8,8 @@ extends RefCounted
 ## Se na vez dele não houver carta comum jogável, o poder fica "pronto" para a próxima vez.
 
 const VOLUME_SOM_DB: float = -10.0   # volume do som da forja (mais negativo = mais baixo)
+const ANIM_PODER_1: String = "poder_1"   # preparo (toca antes da carta girar)
+const ANIM_PODER_2: String = "poder_2"   # golpe da forja (toca junto com a carta girando)
 
 var ctrl: ControladorJogo
 
@@ -57,21 +59,34 @@ func ativar() -> void:
 	var no: Node3D = null
 	if not ctrl.pilha.cartas.is_empty():
 		no = ctrl.pilha.cartas.back()
+	# A carta se transforma JUNTO com a animação do Hefesto: as duas começam no mesmo instante.
+	var animador: AnimationPlayer = ctrl.cerebro_ia.animadores.get("Hefesto")
+	var dur_anim: float = AnimUtil.duracao(animador, ANIM_PODER_1) + AnimUtil.duracao(animador, ANIM_PODER_2)
+	var dur_forja: float = dur_anim if (ctrl.forja_acompanha_animacao and dur_anim > 0.0) else ctrl.duracao_forja
+	_animar_poder(animador)   # poder_1 -> poder_2 -> idle (não trava; a carta gira ao mesmo tempo)
 	if no != null and is_instance_valid(no):
-		await _girar_e_trocar(no, forjada)
+		await _girar_e_trocar(no, forjada, dur_forja)
+	var resto: float = dur_anim - dur_forja
+	if resto > 0.0:
+		await ctrl.get_tree().create_timer(resto, false).timeout     # espera o deus terminar de animar
 	await ctrl.get_tree().create_timer(1.2, false).timeout
 
 	em_andamento = false
 	ctrl.visual.atualizar_indicador_turno()
 
+## Animação do Hefesto: poder_1 e, quando acaba, poder_2; depois volta ao idle.
+func _animar_poder(animador: AnimationPlayer) -> void:
+	await AnimUtil.tocar_animacao(animador, ANIM_PODER_1)
+	await AnimUtil.tocar_e_voltar_idle(animador, ANIM_PODER_2)
+
 ## A carta levanta um pouco e dá uma volta completa (virando como uma panqueca); quando está de
 ## costas, a face troca para a carta preta com o símbolo.
-func _girar_e_trocar(no: Node3D, forjada: Carta) -> void:
+func _girar_e_trocar(no: Node3D, forjada: Carta, duracao: float) -> void:
 	_trocou = false
 	var t0: Transform3D = no.global_transform
 	var eixo: Vector3 = ctrl.pilha._eixos_mesa()[0]   # eixo "para longe do jogador": a carta gira como uma moeda
 	var tw: Tween = ctrl.create_tween()
-	tw.tween_method(func(k: float): _quadro_forja(no, forjada, k, t0, eixo), 0.0, 1.0, maxf(ctrl.duracao_forja, 0.01))
+	tw.tween_method(func(k: float): _quadro_forja(no, forjada, k, t0, eixo), 0.0, 1.0, maxf(duracao, 0.01))
 	await tw.finished
 	if is_instance_valid(no):
 		no.global_transform = t0

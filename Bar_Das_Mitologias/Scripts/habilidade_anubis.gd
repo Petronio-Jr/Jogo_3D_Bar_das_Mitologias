@@ -98,8 +98,7 @@ func escolher_deus_pela_mira() -> void:
 	for j in deuses_ia:
 		if j.nome == nome_escolhido:
 			ctrl.regras.comprar_cartas(j, ctrl.cartas_deus_compra)
-			if j.nome == "Anubis":
-				AnimUtil.tocar_e_voltar_idle(ctrl.anim_anubis, "COMPRAR_CARTA")
+			ctrl.cerebro_ia.animar(j.nome, "COMPRAR_CARTA")
 			ctrl.visual.mensagem("%s compra %d cartas!" % [j.nome, ctrl.cartas_deus_compra])
 			break
 

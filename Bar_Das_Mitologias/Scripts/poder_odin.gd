@@ -6,6 +6,8 @@ extends RefCounted
 
 const VOLUME_SOM_DB: float = -10.0   # volume dos corvos (mais negativo = mais baixo)
 
+const ANIM_PODER: String = "Poder"   # animação do Odin ao usar o poder (ignora maiúsculas e a biblioteca "odin/")
+
 var ctrl: ControladorJogo
 
 var rodadas_desde_checagem: int = 0
@@ -46,10 +48,15 @@ func ativar() -> void:
 	em_andamento = true
 	ctrl.mira.carta_em_foco = -1
 	Som.sfx("odin_corvos", VOLUME_SOM_DB)        # bando de corvos: toca sempre que o poder dispara (a checagem), troque ou não as mãos
+	# Animação "Poder" do Odin: começa junto com os corvos; o turno só segue depois que ela acaba
+	var inicio_anim_ms: int = Time.get_ticks_msec()
+	var dur_anim: float = AnimUtil.duracao(ctrl.cerebro_ia.animadores.get("Odin"), ANIM_PODER)
+	ctrl.cerebro_ia.animar("Odin", ANIM_PODER)
 	# Os corvos grasnam SEMPRE na checagem (a cada `rodadas_para_poder_odin`), mas o poder só ocorre com uma chance
 	if not ctrl.testar_poder_odin and randf() >= ctrl.chance_poder_odin:
 		ctrl.visual.mensagem("Os corvos de Odin sobrevoam a mesa...")
 		await ctrl.get_tree().create_timer(1.8, false).timeout
+		await _esperar_animacao(inicio_anim_ms, dur_anim)
 		em_andamento = false
 		ctrl.visual.atualizar_indicador_turno()
 		return
@@ -68,8 +75,15 @@ func ativar() -> void:
 		ctrl.visual.mensagem("Odin tem %d cartas contra %d suas.\nOdin mantém o seu baralho." % [tam_odin, tam_humano])
 		await ctrl.get_tree().create_timer(1.5, false).timeout
 
+	await _esperar_animacao(inicio_anim_ms, dur_anim)
 	em_andamento = false
 	ctrl.visual.atualizar_indicador_turno()
+
+## Espera o que falta da animação do Odin (se ela já acabou, não espera nada).
+func _esperar_animacao(inicio_ms: int, duracao: float) -> void:
+	var resto: float = duracao - (Time.get_ticks_msec() - inicio_ms) / 1000.0
+	if resto > 0.0:
+		await ctrl.get_tree().create_timer(resto, false).timeout
 
 # ----------------------------------------------------------------------
 # Troca + animação

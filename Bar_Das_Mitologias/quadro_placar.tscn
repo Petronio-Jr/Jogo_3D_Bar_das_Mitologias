@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://djr2vi4mwfwgq"]
+
+[ext_resource type="PackedScene" uid="uid://bojjoirk5jckb" path="res://Itens_Cenário/Decorações/quadro_fiado.glb" id="1_s4bfb"]
+[ext_resource type="Material" uid="uid://84hfu50v2l41" path="res://preto.tres" id="2_yoy4u"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="quadro_fiado" parent="." instance=ExtResource("1_s4bfb")]
+transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, -16.9, -10, 7)
+
+[node name="fiado_001" parent="quadro_fiado" index="0"]
+transform = Transform3D(4.17334, 0.041434415, 0, -0.0742263, 2.3296313, 0, 0, 0, 0.081999995, 43.944927, 26.015608, -20.651207)
+surface_material_override/2 = ExtResource("2_yoy4u")
+
+[editable path="quadro_fiado"]

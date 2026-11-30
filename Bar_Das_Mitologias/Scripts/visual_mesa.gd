@@ -96,7 +96,7 @@ func atualizar_indicador_turno() -> void:
 	var jogador_atual: Jogador = ctrl.jogadores[ctrl.indice_jogador_atual]
 	if jogador_atual.eh_o_player:
 		# Sem label próprio para a habilidade, o status continua junto com o turno (como era antes)
-		label_turno.text = "Sua vez!" if label_habilidade else "Sua vez!\t" + ctrl.poder.texto_status()
+		label_turno.text = "Sua vez!"
 	else:
 		label_turno.text = "Vez de " + jogador_atual.nome
 	if label_habilidade:

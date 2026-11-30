@@ -273,6 +273,7 @@ func _montar_mesa() -> void:
 	anim_anubis = animador
 	cerebro_ia = CerebroTutorial.new(self)
 	cerebro_ia.animadores = {nome_deus: animador}
+	cerebro_ia.iniciar_idles()   # Shiva começa no idle em loop
 	habilidade = HabilidadeTutorial.new(self)
 	regras = RegrasTutorial.new(self, _ao_carta_jogada)
 

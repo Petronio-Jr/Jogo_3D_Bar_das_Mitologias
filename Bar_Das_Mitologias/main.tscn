@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://dxxx8wacp6j46"]
+[gd_scene load_steps=43 format=3 uid="uid://dxxx8wacp6j46"]
 
 [ext_resource type="Script" uid="uid://vikrd2u01ief" path="res://Scripts/controlador.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://4mouec66q4l7" path="res://Scripts/camera_player.gd" id="2_0xm2m"]
@@ -9,8 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://byhmojhlf7sln" path="res://Interagiveis/baralho_3d_mesa.tscn" id="7_4c57u"]
 [ext_resource type="PackedScene" uid="uid://c0cotku2qknob" path="res://dot.tscn" id="7_efxa6"]
 [ext_resource type="Script" uid="uid://b1j4cwkb0voe3" path="res://Scripts/renderizar_mao_3d.gd" id="7_kek77"]
-[ext_resource type="PackedScene" uid="uid://tnio2imk7gfm" path="res://odin.tscn" id="7_kq58d"]
+[ext_resource type="PackedScene" uid="uid://tnio2imk7gfm" path="res://deuses/odin.tscn" id="7_kq58d"]
 [ext_resource type="Script" uid="uid://cv7dvnp71nibo" path="res://Scripts/deus_interativo.gd" id="8_0rl1p"]
+[ext_resource type="PackedScene" uid="uid://bguwp8e7jliqy" path="res://deuses/hefesto.tscn" id="9_ok6jj"]
 [ext_resource type="PackedScene" uid="uid://dsdfoas86egep" path="res://radio.tscn" id="10_getpj"]
 [ext_resource type="PackedScene" uid="uid://80uwoxsfwtl4" path="res://itens herdados (modificados)/lampada.tscn" id="11_vivmo"]
 [ext_resource type="PackedScene" uid="uid://bjn3nu8osa2a5" path="res://porta.tscn" id="13_0rl1p"]
@@ -27,7 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://k41flnsjoond" path="res://cadeira_tutorial.tscn" id="22_ryguw"]
 [ext_resource type="PackedScene" uid="uid://t4e30j7goban" path="res://Itens_Cenário/Itens_Bar/mesa_redonda.glb" id="23_0odxb"]
 [ext_resource type="Script" uid="uid://vrtl246ppop" path="res://Scripts/creditos.gd" id="25_0odxb"]
-[ext_resource type="PackedScene" uid="uid://bi386dxi3q745" path="res://shiva.tscn" id="25_lswn8"]
+[ext_resource type="PackedScene" uid="uid://bi386dxi3q745" path="res://deuses/shiva.tscn" id="25_lswn8"]
 [ext_resource type="Animation" uid="uid://c8w6g5l7ahrob" path="res://Animações/Shiva/Comprar_carta.res" id="26_kq58d"]
 [ext_resource type="Animation" uid="uid://qrjr5kk5yscu" path="res://Animações/Shiva/idle.res" id="27_seu75"]
 [ext_resource type="Animation" uid="uid://c508opde6qhrr" path="res://Animações/Shiva/Jogar_carta.res" id="28_htxhm"]
@@ -35,6 +36,8 @@
 [ext_resource type="PackedScene" uid="uid://darfyt1sg6ody" path="res://Itens_Cenário/tambor.glb" id="30_jq2sk"]
 [ext_resource type="PackedScene" uid="uid://dw3y57ggm8dxj" path="res://Itens_Cenário/tridente.glb" id="32_4k2k6"]
 [ext_resource type="PackedScene" uid="uid://dvs3vig2tnajm" path="res://Itens_Cenário/pote.glb" id="33_0rl1p"]
+[ext_resource type="PackedScene" uid="uid://djr2vi4mwfwgq" path="res://quadro_placar.tscn" id="37_b1qrp"]
+[ext_resource type="PackedScene" uid="uid://c8u6lg0wgjns0" path="res://placar.tscn" id="37_facbu"]
 
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 1
@@ -60,9 +63,8 @@ radius = 4.4
 [sub_resource type="BoxShape3D" id="BoxShape3D_1u8w0"]
 size = Vector3(12, 17, 17)
 
-[node name="Main" type="Node3D" node_paths=PackedStringArray("label_habilidade", "label_dica_levantar", "dot_mira", "baralho_poder", "cerveja") groups=["controlador_jogo"]]
+[node name="Main" type="Node3D" node_paths=PackedStringArray("label_dica_levantar", "dot_mira", "baralho_poder", "cerveja") groups=["controlador_jogo"]]
 script = ExtResource("1_ig7tw")
-label_habilidade = NodePath("")
 label_dica_levantar = NodePath("UI/LabelLevantar")
 escala_carta_pilha = 2.0
 dot_mira = NodePath("UI/Dot")
@@ -71,6 +73,7 @@ chance_habilidade_anubis = 0.4
 chance_balanca_castigo = 0.6
 baralho_poder = NodePath("baralho_poder")
 cerveja = NodePath("garrafa_interativa")
+limite_bebidas = 5
 chance_poder_odin = 1.0
 rodadas_para_poder_hefesto = 8
 chance_poder_hefesto = 0.8
@@ -114,7 +117,7 @@ transform = Transform3D(-0.98039204, -7.662936e-15, -2.3381716e-08, 0, 0.9803920
 script = ExtResource("7_kek77")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Cenário/deuses/odin"]
-transform = Transform3D(0.98039216, 0, -3.410605e-13, 0, 0.98039216, 0, 3.410605e-13, 0, 0.98039216, 1.0784335, 1.9607837, -2.6470604)
+transform = Transform3D(0.98039216, 0, -4.121148e-13, 0, 0.98039216, 0, 4.121148e-13, 0, 0.98039216, -0.3921547, 0.98039174, -1.9607849)
 light_color = Color(1, 0.8138342, 0.7380773, 1)
 light_energy = 0.691
 light_indirect_energy = 0.0
@@ -135,15 +138,55 @@ light_specular = 0.0
 omni_range = 3.782
 omni_attenuation = -3.051
 
-[node name="hefesto" type="Node3D" parent="Cenário/deuses"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 6.799999)
+[node name="OmniLight3D3" type="OmniLight3D" parent="Cenário/deuses/odin"]
+transform = Transform3D(0.98039216, 0, -4.121148e-13, 0, 0.98039216, 0, 4.121148e-13, 0, 0.98039216, -0.29411793, 1.9607837, 0.09803772)
+light_color = Color(1, 0.8138342, 0.7380773, 1)
+light_energy = 0.691
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.893
+light_size = 1.0
+light_specular = 0.0
+omni_range = 3.782
+omni_attenuation = -3.051
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Cenário/deuses/odin"]
+transform = Transform3D(0.98039216, 3.831431e-08, 5.7282342e-08, 2.2183015e-08, -0.9469861, 0.25374427, 6.5246965e-08, -0.25374427, -0.9469861, 1.4657822, 4.923638, -4.2375946)
+light_energy = 2.753
+light_indirect_energy = 0.89
+light_volumetric_fog_energy = 1.11
+spot_range = 4.0
+spot_attenuation = -1.6
+
+[node name="hefesto" parent="Cenário/deuses" instance=ExtResource("9_ok6jj")]
+transform = Transform3D(-1.2020632e-08, 0, -0.275, 0, 0.275, 0, 0.275, 0, -1.2020632e-08, 2.8049026, -2.1778898, 7.622345)
 script = ExtResource("8_0rl1p")
 nome_jogador = "Hefesto"
-margem_mira = 1.6
+margem_mira = 1.0
+altura_plaquinha = 0.05
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Cenário/deuses/hefesto"]
+transform = Transform3D(3.030303, 0, 0, 0, 3.030303, 0, 0, 0, 3.030303, -0.90908813, 11.515152, -10.303032)
+light_energy = 2.206
+light_specular = 0.0
+omni_attenuation = 1.145
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Cenário/deuses/hefesto"]
+transform = Transform3D(3.030303, 0, 0, 0, 3.030303, 0, 0, 0, 3.030303, 0, 4.2424245, -10.303032)
+light_energy = 2.206
+light_specular = 0.0
+omni_attenuation = 1.145
 
 [node name="PosicaoMao" type="Node3D" parent="Cenário/deuses/hefesto"]
-transform = Transform3D(-4.3711385e-08, 0, 1, 0, 1, 0, -1, 0, -4.3711385e-08, -3.5000002, 1.1999996, 0.69999695)
+transform = Transform3D(-3.4, 0, -5.1338577e-07, 0, 3.4, 0, 5.1338577e-07, 0, -3.4, -0.7949829, 12.175421, 5.0451603)
 script = ExtResource("7_kek77")
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Cenário/deuses/hefesto"]
+transform = Transform3D(-3.6363635, 1.6455787e-07, 9.320387e-07, 8.227879e-08, -3.5124574, 0.9411607, 9.428709e-07, 0.9411607, 3.5124574, -1.8181915, 21.454546, 2.1818187)
+light_energy = 2.753
+light_indirect_energy = 0.89
+light_volumetric_fog_energy = 1.11
+spot_range = 4.0
+spot_attenuation = -1.6
 
 [node name="CartaMesa" parent="Cenário" instance=ExtResource("5_7mycd")]
 transform = Transform3D(1.8874475e-07, -2.235174e-07, -2.5, 4.4408924e-14, 2.5, -2.235174e-07, 2.5, -2.7533831e-14, 1.8874475e-07, -16.262257, 10.085907, 110.44412)
@@ -164,7 +207,7 @@ distance_fade_enabled = true
 spot_range = 72.843
 spot_attenuation = 0.29
 spot_angle = 86.51
-spot_angle_attenuation = 0.09807287
+spot_angle_attenuation = 0.4061258
 
 [node name="LuzAmbiente3" type="SpotLight3D" parent="Cenário"]
 transform = Transform3D(2.5, 0, 0, 0, 0.068190224, 2.49907, 0, -2.49907, 0.068190224, -4.9644194, 43.447605, 91.21215)
@@ -498,13 +541,6 @@ light_specular = 0.0
 omni_range = 8.497
 omni_attenuation = 0.679
 
-[node name="LuzTridente2" type="OmniLight3D" parent="TutorialMesa/shiva"]
-transform = Transform3D(3.2258065, 0, -8.34465e-07, 0, 3.2258065, 0, 8.34465e-07, 0, 3.2258065, -13.3432255, 25.161297, 2.4359055)
-light_energy = 3.707
-light_specular = 0.0
-omni_range = 2.344
-omni_attenuation = -2.08
-
 [node name="tambor" parent="TutorialMesa/shiva" instance=ExtResource("30_jq2sk")]
 transform = Transform3D(1.3909333, 0.37128118, -0.03248301, 9.6136525e-08, 0.12550439, 1.4345207, 0.3726993, -1.3856404, 0.12122791, -10.695553, 18.709684, 12.496294)
 
@@ -532,11 +568,12 @@ texto_creditos = "# BAR DAS MITOLOGIAS
 
 
 # Desenvolvimento
-Petrônio Dias de Carvalho Jr - Overlevel
+Petrônio Dias de Carvalho Jr 
 Hugo Lopes Soares 
 Otávio Augusto Miguel
 Alisson Guilherme 
 Lucas Mesquita Freire
+Guilherme Reis de Oliveira
 
 
 # Arte e Animações
@@ -545,31 +582,40 @@ Ah Puch - Pet
 Shiva - Otávio
 Odin - Hugo
 Hefesto - Alisson
+Loki - Guilherme
 
 # Cenário e Decorações
 Bar + decorações - Pet
-Junkbox - Otávio
 
 # Implementação na Godot
 Pet
 
 # Críticas adaptadas
 Desmaiar bebendo - Marquin
+Correr - Falcucci
+Cartas mexem no seu turno - Gabriel
 
 # Música e Sons
 Sons do cenário - Lucas
 Pagodes - Pet 
 
+# Scrum master 
+Guilherme
 
 # Agradecimentos Especiais
 A todos que jogaram
 - Mister Romário
 - Camila
+- Bel
 - Thiago Vasco
 - Jeann
 - Nicolas
 - Claudio (Pedro)
+- Falcucci
+- Danilo
+- Gabriel
 
+Um agradecimento especial ao nosso professor e amigo Luca que pode compartilhar seus conhecimentos conosco esse semestre.
 
 E a você, obrigado por jogar!"
 velocidade = 50.0
@@ -579,3 +625,9 @@ cor_titulo = Color(1, 0.46066004, 0.24869907, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 8, -14)
 shape = SubResource("BoxShape3D_1u8w0")
 debug_color = Color(0.45882353, 0, 0.44313726, 1)
+
+[node name="placar" parent="." instance=ExtResource("37_facbu")]
+transform = Transform3D(-2, 0, 3.019916e-07, 0, 2, 0, -3.019916e-07, 0, -2, -17.1, 11.2, 55.899994)
+
+[node name="quadro_placar" parent="." instance=ExtResource("37_b1qrp")]
+transform = Transform3D(-2.6099005, 0.037873164, -1.8472431e-07, 0.022776257, 4.3398347, 0, 2.2816474e-07, -3.3109773e-09, -2.113, -17.2, 10.9, 56.299995)
