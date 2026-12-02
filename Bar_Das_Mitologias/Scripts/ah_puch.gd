@@ -29,9 +29,9 @@ signal chave_vitoria_entregue       # terminou a conversa pós-VITÓRIA no jogo 
 	"E a aposta?",
 	"Sua alma",
 	"Eu gostaria de te oferecer o desafio principal do estabelecimento",
-	"Mas antes devemos conhecer as regras do jogo não é mesmo?",
+	"Mas antes devemos conhecer as regras do jogo, não é mesmo?",
 	"Fale com Shiva, ele jogará com você",
-	"Pode usar a carta especial da mesa, Órus esqueceu ela aqui, sua recarga é de 5 turnos",
+	"Pode usar a carta especial da mesa. Órus esqueceu ela aqui, sua recarga é de 5 turnos",
 	"Vamos ver se você tem talento mortal, me procure quando acabar"
 ]
 # (Opcional) animação de cada fala, na mesma ordem de "falas". Vazio = usa animacao_falando.

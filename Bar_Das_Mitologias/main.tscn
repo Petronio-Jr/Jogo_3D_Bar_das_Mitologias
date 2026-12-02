@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://dxxx8wacp6j46"]
+[gd_scene load_steps=44 format=3 uid="uid://dxxx8wacp6j46"]
 
 [ext_resource type="Script" uid="uid://vikrd2u01ief" path="res://Scripts/controlador.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://4mouec66q4l7" path="res://Scripts/camera_player.gd" id="2_0xm2m"]
@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://dvs3vig2tnajm" path="res://Itens_Cenário/pote.glb" id="33_0rl1p"]
 [ext_resource type="PackedScene" uid="uid://djr2vi4mwfwgq" path="res://quadro_placar.tscn" id="37_b1qrp"]
 [ext_resource type="PackedScene" uid="uid://c8u6lg0wgjns0" path="res://placar.tscn" id="37_facbu"]
+[ext_resource type="PackedScene" uid="uid://br0wdg5tfn6e1" path="res://junkbox.tscn" id="39_come4"]
 
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 1
@@ -61,7 +62,7 @@ height = 3.0
 radius = 4.4
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1u8w0"]
-size = Vector3(12, 17, 17)
+size = Vector3(12.400001, 22, 21)
 
 [node name="Main" type="Node3D" node_paths=PackedStringArray("label_dica_levantar", "dot_mira", "baralho_poder", "cerveja") groups=["controlador_jogo"]]
 script = ExtResource("1_ig7tw")
@@ -615,14 +616,14 @@ A todos que jogaram
 - Danilo
 - Gabriel
 
-Um agradecimento especial ao nosso professor e amigo Luca que pode compartilhar seus conhecimentos conosco esse semestre.
+Um agradecimento especial ao nosso professor e amigo Luca que pôde compartilhar seus conhecimentos conosco esse semestre.
 
 E a você, obrigado por jogar!"
 velocidade = 50.0
 cor_titulo = Color(1, 0.46066004, 0.24869907, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 8, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.3, 5.5, -13)
 shape = SubResource("BoxShape3D_1u8w0")
 debug_color = Color(0.45882353, 0, 0.44313726, 1)
 
@@ -631,3 +632,6 @@ transform = Transform3D(-2, 0, 3.019916e-07, 0, 2, 0, -3.019916e-07, 0, -2, -17.
 
 [node name="quadro_placar" parent="." instance=ExtResource("37_b1qrp")]
 transform = Transform3D(-2.6099005, 0.037873164, -1.8472431e-07, 0.022776257, 4.3398347, 0, 2.2816474e-07, -3.3109773e-09, -2.113, -17.2, 10.9, 56.299995)
+
+[node name="junkbox" parent="." instance=ExtResource("39_come4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 2, 4)

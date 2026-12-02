@@ -66,7 +66,7 @@ func _mostrar(texto_sub: String, tocar_som: bool) -> void:
 		_tween.kill()
 	var alvo: Vector3 = Vector3.ONE * ctrl.tamanho_aviso_uno
 	_raiz.visible = true
-	_raiz.scale = Vector3.ZERO
+	_raiz.scale = Vector3.ONE * 0.001
 	_tween = ctrl.create_tween()
 	_tween.tween_property(_raiz, "scale", alvo, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(_pulsar)
@@ -86,5 +86,5 @@ func _esconder() -> void:
 	if not _raiz.visible:
 		return
 	_tween = ctrl.create_tween()
-	_tween.tween_property(_raiz, "scale", Vector3.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	_tween.tween_property(_raiz, "scale", Vector3.ONE * 0.001, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	_tween.tween_callback(func(): _raiz.visible = false)

@@ -123,7 +123,7 @@ func set_selecionavel(ativo: bool, numero: int = 0) -> void:
 		_posicionar()
 		_hover = false
 		_aplicar_estilo(false, false)
-		_marcador.scale = Vector3.ZERO
+		_marcador.scale = Vector3.ONE * 0.001
 		_marcador.visible = true
 		if _tween_marcador != null and _tween_marcador.is_valid():
 			_tween_marcador.kill()

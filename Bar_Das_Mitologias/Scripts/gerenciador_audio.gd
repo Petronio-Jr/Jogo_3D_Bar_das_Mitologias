@@ -7,7 +7,7 @@ extends Node
 ## Arquivos: res://audio/<subpasta>/<nome>.ogg|mp3|wav (a extensão é descoberta sozinha).
 ##   audio/sfx/          efeitos (carta_jogar, porta_abrir, ...)
 ##   audio/musica/       musica_menu, musica_jogo
-##   audio/pagode/       TODAS as músicas aqui entram numa playlist aleatória de fundo
+##   audio/pagode/       TODAS as músicas aqui entram na playlist de fundo (a "placeholder" é a primeira)
 ##   audio/pagode_radio/ músicas do RÁDIO do cenário (radio_interativo.gd), fora da playlist de fundo
 ##   audio/voz_ahpuch/   fala_01, fala_02, ... (opcional: voz de cada fala do Ah Puch)
 
@@ -288,7 +288,7 @@ func _novo_tween_musica(p: AudioStreamPlayer) -> Tween:
 
 # ------------------------------------------------------------------ PAGODE DE FUNDO
 
-## Liga a playlist de pagode (aleatória, em sequência). `nivel_db` = volume do pagode.
+## Liga a playlist de pagode (em ordem, começando pela "placeholder"). `nivel_db` = volume do pagode.
 func pagode_ligar(nivel_db: float = PAGODE_PASSEIO_DB, fade: float = 3.0) -> void:
 	if not is_inside_tree():
 		return
@@ -333,7 +333,7 @@ func pagode_retomar(fade: float = 2.0) -> void:
 	_tween_pagode = create_tween()
 	_tween_pagode.tween_property(_pagode, "volume_db", 0.0, fade)
 
-## JUKEBOX: troca o pagode de fundo por OUTRA faixa (sorteada, diferente da atual). Ela toca do começo
+## JUKEBOX: troca o pagode de fundo pela PRÓXIMA faixa da lista (em ordem). Ela toca do começo
 ## até o fim (aí a playlist segue sozinha) ou até alguém trocar de novo. Devolve o nome da faixa ("" se não deu).
 func pagode_trocar(fade: float = 0.6) -> String:
 	if not is_inside_tree() or _pagode_pausado:
@@ -342,16 +342,9 @@ func pagode_trocar(fade: float = 0.6) -> String:
 		_montar_playlist()
 	if _playlist.is_empty():
 		return ""
-	var novo: int = _indice_playlist
-	if _playlist.size() > 1:
-		while novo == _indice_playlist:
-			novo = randi() % _playlist.size()
-	else:
-		novo = 0
-	_indice_playlist = novo - 1       # _tocar_proxima_faixa avança 1
 	_pagode_ligado = true
-	_primeira_faixa = false           # começa do início, não de um ponto aleatório
-	_tocar_proxima_faixa(fade)
+	_primeira_faixa = false
+	_tocar_proxima_faixa(fade)   # avança 1 na lista
 	return pagode_faixa_atual()
 
 ## Nome "bonito" da faixa de fundo que está tocando (ex.: "samba_da_tarde.ogg" -> "Samba da Tarde").
@@ -368,7 +361,9 @@ func pagode_faixa_atual() -> String:
 func _montar_playlist() -> void:
 	_playlist.clear()
 	var vistos: Dictionary = {}
-	for arquivo in DirAccess.get_files_at(PASTA + "pagode"):
+	var arquivos: Array = Array(DirAccess.get_files_at(PASTA + "pagode"))
+	arquivos.sort()   # ordem alfabética, estável
+	for arquivo in arquivos:
 		# Num jogo exportado os arquivos aparecem como "x.ogg.import"/"x.ogg.remap"
 		var nome: String = arquivo.trim_suffix(".import").trim_suffix(".remap")
 		if vistos.has(nome) or not EXTENSOES.has(nome.get_extension().to_lower()):
@@ -377,8 +372,10 @@ func _montar_playlist() -> void:
 		var s := load(PASTA + "pagode/" + nome) as AudioStream
 		if s != null:
 			_loop(s, false)   # cada faixa toca uma vez e a playlist segue
-			_playlist.append(s)
-	_playlist.shuffle()
+			if nome.to_lower().contains("placeholder"):
+				_playlist.insert(0, s)   # a "placeholder" é sempre a primeira (a que toca ao iniciar o jogo)
+			else:
+				_playlist.append(s)
 	_indice_playlist = -1
 	if _playlist.size() == 1:
 		_loop(_playlist[0], true)   # uma faixa só: repete sem emendas
@@ -389,12 +386,8 @@ func _tocar_proxima_faixa(fade: float = 0.0) -> void:
 	_indice_playlist = (_indice_playlist + 1) % _playlist.size()
 	_pagode.stream = _playlist[_indice_playlist]
 	_pagode.volume_db = -60.0 if fade > 0.0 else 0.0
-	# Na 1ª vez começa num ponto aleatório: parece um rádio que já estava ligado
-	var inicio: float = 0.0
-	if _primeira_faixa:
-		_primeira_faixa = false
-		inicio = randf() * minf(_pagode.stream.get_length() * 0.5, 60.0)
-	_pagode.play(inicio)
+	_primeira_faixa = false
+	_pagode.play(0.0)   # sempre do começo
 	if fade > 0.0:
 		if _tween_pagode != null and _tween_pagode.is_valid():
 			_tween_pagode.kill()

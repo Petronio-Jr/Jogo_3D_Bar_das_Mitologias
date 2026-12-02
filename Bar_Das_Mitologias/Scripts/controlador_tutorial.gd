@@ -190,7 +190,7 @@ class HabilidadeTutorial extends HabilidadeAnubis:
 		# 3) destrói a original
 		Som.sfx("carta_invalida")
 		var tw3: Tween = ctrl.create_tween()
-		tw3.tween_property(original, "scale", Vector3.ZERO, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		tw3.tween_property(original, "scale", Vector3.ONE * 0.001, 0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		await tw3.finished
 		original.visible = false
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://dh5j3jqg5qh73"]
+[gd_scene load_steps=29 format=3 uid="uid://dh5j3jqg5qh73"]
 
 [ext_resource type="PackedScene" uid="uid://brmxu5d17r44p" path="res://Cenario_refeito/bar_remade.glb" id="1_6dh5c"]
 [ext_resource type="PackedScene" uid="uid://bxypcar130q6t" path="res://Itens_Cenário/Decorações/dragonslayer.glb" id="2_hd3d6"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c7ru28pi5dmmv" path="res://Itens_Cenário/quadro4.glb" id="14_hv7a1"]
 [ext_resource type="Material" uid="uid://84hfu50v2l41" path="res://preto.tres" id="15_eomme"]
 [ext_resource type="PackedScene" uid="uid://by6ri0liobbiu" path="res://Itens_Cenário/quadro5.glb" id="15_i6v7i"]
+[ext_resource type="PackedScene" uid="uid://d1iyxuf4cc7mg" path="res://Itens_Cenário/luca.glb" id="16_bpv57"]
 [ext_resource type="PackedScene" uid="uid://b60nynpho4b5x" path="res://Itens_Cenário/Decorações/espada.glb" id="17_hv7a1"]
 [ext_resource type="PackedScene" uid="uid://bltwam6qre4d2" path="res://Itens_Cenário/Decorações/sniper.glb" id="18_i6v7i"]
 
@@ -225,6 +226,9 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 156.8689, 0, 0)
 
 [node name="q" parent="quadro5" index="0"]
 transform = Transform3D(-1.3113416e-07, 0, -0.094000004, 0, 1.932, 0, 3, 0, -4.1088706e-09, -34.07672, 7.724411, -2.8507133)
+
+[node name="luca" parent="." instance=ExtResource("16_bpv57")]
+transform = Transform3D(2.66, 0, 0, 0, 2.66, 0, 0, 0, 2.66, 55.15321, 28.00173, 57.65661)
 
 [editable path="quadro3"]
 [editable path="quadro4"]
